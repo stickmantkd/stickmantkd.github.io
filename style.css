@@ -3,11 +3,11 @@
 @property --ink{syntax:"<color>";inherits:true;initial-value:#141d42}
 @property --pen{syntax:"<color>";inherits:true;initial-value:#1d3bb8}
 /* Themes: --bg is the page, --ink the text, --pen the links, highlight and stickman. */
-body{--bg:#f6f8fd;--ink:#141d42;--pen:#1d3bb8;transition:--bg .5s linear,--ink .12s .19s linear,--pen .12s .19s linear}
-body[data-theme=cards]{--bg:#2a1208;--ink:#f6e6c8;--pen:#f0bf4f}
-body[data-theme=board]{--bg:#0f3540;--ink:#e4f6f5;--pen:#7ef0d0}
-body[data-theme=ambulance]{--bg:#f47a4d;--ink:#260c03;--pen:#4a1200}
-body[data-theme=desktop]{--bg:#cfe4fb;--ink:#0b2350;--pen:#0a4fd0}
+html{--bg:#f6f8fd;--ink:#141d42;--pen:#1d3bb8;transition:--bg .5s linear,--ink .12s .19s linear,--pen .12s .19s linear}
+html[data-theme=cards]{--bg:#2a1208;--ink:#f6e6c8;--pen:#f0bf4f}
+html[data-theme=board]{--bg:#0f3540;--ink:#e4f6f5;--pen:#7ef0d0}
+html[data-theme=ambulance]{--bg:#f47a4d;--ink:#260c03;--pen:#4a1200}
+html[data-theme=desktop]{--bg:#cfe4fb;--ink:#0b2350;--pen:#0a4fd0}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 Gabarito,sans-serif}
@@ -16,6 +16,14 @@ a{color:var(--pen);text-underline-offset:.22em;text-decoration-thickness:2px}
 a:hover{color:var(--ink)}
 :focus-visible{outline:3px solid var(--pen);outline-offset:4px;border-radius:3px}
 main:focus{outline:none}
+
+/* Scrollbar in the current theme: the page colour with the highlight colour on top, and no arrows. */
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:var(--bg)}
+::-webkit-scrollbar-button{display:none}
+::-webkit-scrollbar-thumb{background:var(--pen);border:4px solid var(--bg);border-radius:8px;min-height:56px}
+::-webkit-scrollbar-thumb:hover{border-width:3px}
+@supports not selector(::-webkit-scrollbar){html,nav{scrollbar-color:var(--pen) var(--bg)}}
 
 .wrap{display:grid;grid-template-columns:minmax(330px,5fr) 8fr;gap:clamp(2rem,6vw,6rem);max-width:1400px;margin:auto;padding:0 clamp(1.25rem,4vw,4rem)}
 .side{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:clamp(1.5rem,5vh,3.5rem) 0 1.5rem}
@@ -53,7 +61,7 @@ main img{display:block;width:calc(max(240px,100vh - 25rem)*var(--ratio,1.6));max
 
 /* One decoration per theme, behind the page. */
 .decor svg{position:fixed;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease-out;fill:none}
-[data-theme=board] .decor [data-for=board],[data-theme=ambulance] .decor [data-for=ambulance],[data-theme=desktop] .decor [data-for=desktop]{opacity:1}
+html[data-theme=board] .decor [data-for=board],html[data-theme=ambulance] .decor [data-for=ambulance],html[data-theme=desktop] .decor [data-for=desktop]{opacity:1}
 .decor [data-for=board]{right:-3vw;bottom:-7vh;width:min(62vw,1000px);stroke:#7ef0d02e;stroke-width:2}
 .decor .lit{fill:#7ef0d01c;stroke:#7ef0d05c}
 .decor [data-for=ambulance]{left:0;bottom:1.5rem;width:100%;height:110px;stroke:#4a120038;stroke-width:3;stroke-linejoin:round}
@@ -73,4 +81,4 @@ main img{width:100%}
 .decor [data-for=ambulance]{height:64px}
 .decor [data-for=desktop]{height:9vh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.prop,nav a,.decor svg{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html,.prop,nav a,.decor svg{transition:none}}

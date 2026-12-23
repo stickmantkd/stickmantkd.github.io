@@ -13,12 +13,12 @@
       "title": "TFT Comp Builder",
       "pose": "build",
       "text": "Pick your level and emblems, press Build comps, and get six playable Teamfight Tactics boards that switch on as many traits as possible.",
-      "img": "img/tft.png",
-      "alt": "The comp builder's settings for level, emblems and playstyle",
+      "alt": "The filters with two emblems and a Spatula set, and the boards they produce",
       "demo": "https://stickmantkd.github.io/tft-set19-comp-builder/",
-      "w": 1360,
-      "h": 850,
-      "theme": "board"
+      "w": 1800,
+      "h": 1201,
+      "theme": "board",
+      "backup": "img/tft-builder.jpg"
     },
     {
       "repo": "RiseOfRuneterra",

@@ -1,4 +1,4 @@
-import { firstImage, merge } from './projects.js?v=7'
+import { firstImage, merge } from './projects.js?v=8'
 
 const $ = s => document.querySelector(s)
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -19,7 +19,7 @@ const ago = d => {
 // Reads only the repos listed in content.json, so other repo names never reach this page.
 // Team repos under another account have an "owner" there.
 async function load() {
-  const content = await get('content.json?v=7')
+  const content = await get('content.json?v=8')
   try {
     const repos = await Promise.all(content.projects.map(p => get(`https://api.github.com/repos/${p.owner ?? content.handle}/${p.repo}`)))
     return await withImages(merge(content, repos), true, content.handle)
@@ -115,7 +115,7 @@ try {
       const nav = $('nav'), a = $('#names [aria-current]'), n = nav.getBoundingClientRect(), r = a.getBoundingClientRect()
       if (r.top < n.top) nav.scrollTop -= n.top - r.top
       if (r.bottom > n.bottom) nav.scrollTop += r.bottom - n.bottom
-      document.body.dataset.theme = list[i].theme ?? 'pen'
+      document.documentElement.dataset.theme = list[i].theme ?? 'pen'
       pose(list[i].pose)
     }
   }

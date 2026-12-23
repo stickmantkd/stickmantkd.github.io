@@ -1,12 +1,14 @@
 // Combines the text you write (content.json) with what GitHub reports.
 const safe = u => /^https:\/\//.test(u ?? '') ? u : undefined
 
-// The first image in a README, as a full address. Badges and images hosted elsewhere are skipped.
+// The first image in a README, as a full address. It may sit on any branch of the same repo.
+// Badges and images hosted elsewhere are skipped.
 export function firstImage(readme, base) {
+  const repo = new URL('..', base).href
   for (const [, alt, path] of readme.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)/g)) {
     try {
       const url = new URL(path, base)
-      if (url.href.startsWith(base) && /\.(png|jpe?g|webp|gif)$/i.test(url.pathname)) return { img: url.href, alt }
+      if (url.href.startsWith(repo) && /\.(png|jpe?g|webp|gif)$/i.test(url.pathname)) return { img: url.href, alt }
     } catch {}
   }
 }
