@@ -1,6 +1,6 @@
 {
   "handle": "stickmantkd",
-  "intro": "I build AI agents, data projects and web apps in Python, TypeScript and Java.",
+  "intro": "AI agents, data tools and web apps that solve specific problems, and a few just for fun.",
   "order": [
     "voicehandover",
     "RiseOfRuneterra",
